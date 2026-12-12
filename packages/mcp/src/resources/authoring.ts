@@ -148,7 +148,8 @@ function buildAuthoringRules(config: VaultConfig): string {
 const DEFAULT_SYNC_PROTOCOL = [
   'Edit the smallest set of files that reflects the change. ' +
     "A milestone tick is plan-only; don't cascade to index.md unless phase or status changed. " +
-    'Controlled-vocabulary edits (`vault.yaml`) need explicit user approval.',
+    'Controlled-vocabulary edits in `vault.yaml` (scopes, kinds, statuses, methodologies, canonical tags) ' +
+    'need explicit user approval; its trigger and prose sections are not vocabulary.',
   'Harnesses with the posttool hook validate and sync automatically on every vault ' +
     'write. Check `kmd config`: if the `synced` line did not advance past your edits, ' +
     'the hook is not wired — run `kmd validate`, fix findings, then `kmd sync`.'

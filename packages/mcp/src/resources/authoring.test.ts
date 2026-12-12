@@ -222,6 +222,8 @@ describe('wiki://authoring resource', () => {
 
     expect(text).toContain('## Resync protocol');
     expect(text).toContain('smallest set of files');
+    expect(text).toContain('canonical tags) need explicit user approval');
+    expect(text).toContain('trigger and prose sections are not vocabulary');
   });
 
   it('uses custom sync_protocol from vault config when provided', async () => {
