@@ -73,6 +73,7 @@ shared:
   rendered: # one source; per-flavor dialect
     - skills/intent/SKILL.md
     - skills/handoff/SKILL.md
+    - skills/log/SKILL.md
     - skills/retro/SKILL.md
     - skills/signal-dense/SKILL.md
     - skills/tdd/SKILL.md

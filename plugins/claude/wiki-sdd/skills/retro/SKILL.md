@@ -2,7 +2,7 @@
 name: retro
 description: This skill should be used for a session retrospective at any point in a session — mid-session when drift is suspected, after a bug-hunting detour, after compaction, before a release cut, and always before /handoff. Asks three questions — 'What are you least confident about?', 'What's the biggest thing we're missing? What don't I realize?', and 'Where are we relative to the slice we started, and what were the detours?' — then works each finding while the context is hot — fixes it, prepares it up to the operator's approval, or asks — and files an intent only for what is blocked, with the blocker named — never a new story and never the primer. Use when the user says "/retro", "run the retro", "lightweight retro", "mid-session retro", "session retro", "retro protocol", "check for drift", "what are we least confident about", "what are we missing", or "what don't you realize".
 metadata:
-  version: "0.21.6"
+  version: "0.22.0"
 ---
 
 # Retro — Three Questions, Then the Work
@@ -42,9 +42,11 @@ on a retro note newer than the primer.
   touching the slice in progress, a compaction, a topic change.
 - Before a release cut, and before `/handoff` — the handoff gate blocks
   a primer write until a retro note is newer than the primer.
-- When the operator asks for it. The context clock may prompt one; say
-  so and let the operator decide, because a retro changes project
-  state.
+- When the operator asks for it, and without asking when a gate needs
+  one (a release tag, the handoff) or the work has left its slice. Say
+  in a line that it ran. A prompt-time reminder such as the context
+  clock is a signal, not an order: run the retro when the slice and the
+  tree disagree.
 
 ## Re-read ground truth
 

@@ -40,9 +40,11 @@ on a retro note newer than the primer.
   touching the slice in progress, a compaction, a topic change.
 - Before a release cut, and before `/handoff` — the handoff gate blocks
   a primer write until a retro note is newer than the primer.
-- When the operator asks for it. The context clock may prompt one; say
-  so and let the operator decide, because a retro changes project
-  state.
+- When the operator asks for it, and without asking when a gate needs
+  one (a release tag, the handoff) or the work has left its slice. Say
+  in a line that it ran. A prompt-time reminder such as the context
+  clock is a signal, not an order: run the retro when the slice and the
+  tree disagree.
 
 ## Re-read ground truth
 

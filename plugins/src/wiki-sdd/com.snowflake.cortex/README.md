@@ -13,11 +13,12 @@ Wiki-native spec-driven development loop for the `~/llm-wiki` agent wiki. CoCo (
 | `to-issues` | Slice stories into tracker issues. |
 | `tdd` | Implement a ready-for-agent slice via red-green-refactor. |
 | `retro` | Three-question grooming step, any time drift is suspected; findings are fixed in the session, and only what is blocked becomes an intent, never a story. |
-| `handoff` | Session close: status sweep on approval, Story Index reconcile, primer under budget — gated on a fresh retro. |
+| `handoff` | Session close, run end to end once the operator calls it: primer under budget, status sweep, Story Index reconcile, the commit command file — gated on a fresh retro. |
+| `log` | Write the commit command file at a story or release boundary; the operator runs it, and the agent never stages or commits. |
 | `to-triggers` | Author vault gate triggers from stated intent; dry-run tested, approval-gated. |
 | `signal-dense` | Canonical-vocabulary response register for long agentic threads. |
 
-Arc: `$intent` → `$to-stories` → `$triage` → `$to-issues` → `$tdd` → `$retro` whenever drift is suspected → `$handoff` to close.
+Arc: `$intent` → `$to-stories` → `$triage` → `$to-issues` → `$tdd` → `$retro` whenever drift is suspected → `$handoff` to close. `$log` writes the commit command file at a story or release boundary.
 
 `signal-dense` and `$to-triggers` sit outside the arc: invoke `signal-dense` before authoring specs, ADRs, and blueprints so wiki artifacts are written in canonical vocabulary rather than drafted loose from memory; invoke `$to-triggers` whenever a rule should become a gate — it interviews intent, authors the matching, and writes `vault.yaml` only after a dry-run proves fire and near-miss behavior.
 

@@ -210,9 +210,9 @@ If moving to `ready-for-agent` without a grilling session, ask whether the body 
 
 ### Step 2 — Recommend
 
-One of three outcomes, with reasoning, then wait for direction:
+One of three outcomes, with reasoning. Promotion at the threshold is applied and reported; hold and dismiss are recommended and wait for the operator:
 
-- **Promote** — `sightings` ≥ 2, or the falsification confirmed, or the operator calls it. The story gets written now.
+- **Promote** — `sightings` ≥ 2, or the falsification confirmed: the story gets written now, and the report says why. The operator can also call a promotion below the threshold. Where the fix is within this session's reach, make it and archive the intent with `fixed_by` instead: a story for work already done is ceremony.
 - **Hold** — worth doing, not yet; `status: active` marks it scheduled.
 - **Dismiss** — covered elsewhere, not worth the fix, or falsified. The reason is the record.
 
@@ -222,7 +222,7 @@ One of three outcomes, with reasoning, then wait for direction:
 
 - Chain to the elaboration skill (`/to-stories`) with the intent as input: the story's problem, scenarios, and first slices derive from the intent's sections, under the active plan.
 - Intent frontmatter: `status: archived`, `promoted_to: <story slug>`, `updated` from the clock.
-- Parent plan: add the Story Index row. The new story's `triage_state` is whatever the operator chose at promotion — `ready-for-agent` when the brief is complete, `needs-triage` otherwise.
+- Parent plan: add the Story Index row. The new story's `triage_state` is `ready-for-agent` when the brief is complete, `needs-triage` otherwise; the operator can set it at promotion.
 
 **Hold:**
 
@@ -401,7 +401,7 @@ If prior triage notes exist in a story body, read them, check whether the user h
 - **Intents before stories.** The intent queue is the loop's entry; a session that triages stories while draft intents wait is working the wrong end.
 - **An archived intent carries exactly one outcome field** — `promoted_to`, `dismissed`, or `fixed_by`. A dismissal without a reason is not a dismissal.
 - **Every triaged story must carry exactly one category and one state.** If labels conflict, flag it and ask the user.
-- **Always show your recommendation with reasoning before transitioning.** Don't move state silently.
+- **Always show your recommendation with reasoning before transitioning.** Don't move state silently. One transition is applied first and reported with its reasoning: an intent's promotion at the threshold (Pattern D).
 - **A review gets a position before a fix.** Reproduce, classify, recommend, wait (Pattern E). A second round on one cause gets a root fix or a scope cut, never a third patch.
 - **For `wontfix-enhancement` on design grounds, always write `adr-no-{slug}.md`.** Rejection without rationale loses institutional memory. A stale-band dismissal is a capacity call and records its reason in Triage Notes instead.
 - **Always update the parent plan's Story Index table** when state changes.

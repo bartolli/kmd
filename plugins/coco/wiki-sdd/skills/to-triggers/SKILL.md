@@ -1,8 +1,8 @@
 ---
 name: to-triggers
-description: Turn a plain-language rule into a well-formed vault trigger entry. Interviews intent (remind vs warn vs block), then authors the matching mechanics itself — stemmed keyword choice, anchored regexes, glob semantics, predicate selection — proves fire and near-miss behavior with a dry run, and writes vault.yaml only on explicit approval with kmd validate green after. The human owns the intent; the skill owns the regex. Use when the user says "add a hook", "add a trigger", "add a rule for", "create a gate", "block X until Y", "remind me about X when", "never let X happen before Y", "$to-triggers", or right after a protocol rule failed to fire — the moment a prose rule proves it needs to become a gate.
+description: Turn a plain-language rule into a well-formed vault trigger entry. Interviews intent (remind vs warn vs block), then authors the matching mechanics itself — stemmed keyword choice, anchored regexes, glob semantics, predicate selection — proves fire and near-miss behavior with a dry run, and writes a new trigger to vault.yaml on the operator's approval, with kmd validate green after; a repair to an existing trigger's match is written once the dry run proves it. The human owns the intent; the skill owns the regex. Use when the user says "add a hook", "add a trigger", "add a rule for", "create a gate", "block X until Y", "remind me about X when", "never let X happen before Y", "$to-triggers", or right after a protocol rule failed to fire — the moment a prose rule proves it needs to become a gate.
 metadata:
-  version: "0.21.6"
+  version: "0.22.0"
 ---
 
 # To-Triggers — Author Vault Gate Triggers from Intent
@@ -158,7 +158,10 @@ fixtures inside a real vault to make a predicate evaluate.
 ## Write gate
 
 1. Show the exact YAML block and its target key.
-2. Write only on explicit approval — `vault.yaml` is a controlled-vocabulary
-   surface.
+2. A new trigger, and any change that loosens or removes a block, is
+   written on the operator's approval: the operator owns the intent. A
+   repair that makes an existing trigger match what it was written to
+   match (a glob, an anchor, a missed spelling) is written once the dry
+   run shows a fire and a near miss, and reported.
 3. Run `kmd validate` after the write. Red means revert before anything else:
    an invalid config fails the load for every tool, not just the new trigger.

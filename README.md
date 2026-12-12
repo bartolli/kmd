@@ -134,11 +134,12 @@ The `wiki-sdd` plugin ships a complete spec-driven development loop that reads a
 | `/to-issues` | slices stories into vertical tracer bullets; mirrors to GitHub or GitLab when configured |
 | `/tdd` | implements one `ready-for-agent` slice, red-green-refactor, and ticks its checkbox |
 | `/retro` | three questions, any time drift is suspected; routes the answers into intents and story Decisions, never a story |
-| `/handoff` | closes the session: status sweep on approval, Story Index reconcile, the primer under budget — gated on a fresh retro |
+| `/handoff` | closes the session end to end once you call it: the primer under budget, status sweep, Story Index reconcile, the commit command file — gated on a fresh retro |
+| `/log` | writes the commit command file at a story or release boundary: you run it and sign, the agent never stages or commits |
 | `/to-triggers` | turns a prose rule into a tested vault trigger: you own the intent, it owns the regex |
 | `/signal-dense` | canonical-vocabulary register for long agentic threads |
 
-The working loop: `/intent` → `/to-stories` → `/triage` → `/to-issues` → `/tdd` per slice → `/retro` whenever drift is suspected → `/handoff` to close. `/wiki` is the on-ramp; `/to-triggers` joins whenever a rule proves it should be a gate. The same skills render for all three harnesses below.
+The working loop: `/intent` → `/to-stories` → `/triage` → `/to-issues` → `/tdd` per slice → `/retro` whenever drift is suspected → `/handoff` to close, with `/log` writing the commit command file at a story or release boundary. `/wiki` is the on-ramp; `/to-triggers` joins whenever a rule proves it should be a gate. The same skills render for all three harnesses below.
 
 ## Harness integration
 

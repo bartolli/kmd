@@ -2,7 +2,7 @@
 name: tdd
 description: Implement a single `ready-for-agent` slice from a wiki user story using disciplined red-green-refactor with vertical tracer bullets. Reads the slice description, the story's Gherkin scenarios (as the test specification), `glossary.md` (for vocabulary), and the referenced specs/ADRs. Refuses horizontal slicing (write-all-tests-then-all-impl). Ticks the slice checkbox when done. Use when the user says "let's TDD slice X", "implement slice 2 of story Y", "$tdd", "red-green-refactor this", or wants to start vertical-slice implementation on a wiki-tracked story.
 metadata:
-  version: "0.21.6"
+  version: "0.22.0"
 ---
 
 # TDD — Vertical Tracer-Bullet Test-Driven Development
@@ -63,13 +63,12 @@ If you find yourself writing test #2 before test #1's implementation passes, **s
 
 Before writing code:
 
-- [ ] Confirm with user what interface changes the slice requires (if not already obvious from spec).
+- [ ] Name the interface changes the slice requires. Ask only about one the story and its specs do not settle.
 - [ ] List the **behaviors to test** for THIS slice (not all of the story — only what this slice covers).
 - [ ] Identify deep-module opportunities (small interface, deep implementation).
 - [ ] Check that scenarios are concrete enough to be tests; if not, return to `$triage`.
-- [ ] Get user approval on the test list.
 
-State your plan briefly. Don't burn turns enumerating implementation steps — the loop will reveal them.
+A `ready-for-agent` slice is approved work: state the test list in a line and start. Don't burn turns enumerating implementation steps — the loop will reveal them.
 
 ### 3. Tracer bullet (first vertical)
 
@@ -123,7 +122,9 @@ Once the slice is green and refactored:
 
 ### 7. Done — report
 
-> "<What the slice delivers, in plain words> is green (slice <N> of `[[story-N-<slug>]]`). <count> tests added. Remaining in this story: <each unchecked slice by what it delivers, its number in parentheses>. Next: pick another slice or move to a different story."
+> "<What the slice delivers, in plain words> is green (slice <N> of `[[story-N-<slug>]]`). <count> tests added. Remaining in this story: <each unchecked slice by what it delivers, its number in parentheses>."
+
+Then carry on with the next unticked `AFK` slice of this story while the context is hot, unless the story's Decisions hold it. A `HITL` slice is prepared up to its human step, and that step is asked for once. At the story's last tick, write the commit command file (`$log`).
 
 ## Per-slice checklist
 
@@ -163,7 +164,7 @@ If during implementation you discover the spec is wrong (code reality differs fr
 
 ## Rules
 
-- **One slice at a time.** Consecutive slices in one session are fine while the context is hot; commit at a story or release boundary, not per slice.
+- **One slice at a time, and the next one without asking.** Consecutive `AFK` slices of a story run while the context is hot; the commit command file is written at a story or release boundary, not per slice.
 - **Tests before code, every time.** No exceptions.
 - **One test, then make it green, then next test.** Vertical, not horizontal.
 - **Minimum code to pass.** No speculative features.

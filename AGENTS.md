@@ -16,7 +16,7 @@ Wiki primer at `projects/llm-wiki/primer.md`, loaded via the wiki MCP server's `
 
 Authoring rules and resync protocol: `wiki://authoring` (MCP resource) or `kmd resource wiki://authoring` (CLI, same content).
 
-Wiki-aware skills: `/intent`, `/to-stories`, `/triage`, `/to-issues`, `/tdd`, `/retro`, `/handoff`. Run `/intent` to scaffold a new scope or refine intent on an existing one. `/wiki` is the central hub — invoke it for the full constellation map. `/retro` grooms the session whenever drift is suspected; `/handoff` closes it, gated on a retro newer than the primer.
+Wiki-aware skills: `/intent`, `/to-stories`, `/triage`, `/to-issues`, `/tdd`, `/retro`, `/handoff`, `/log`. Run `/intent` to scaffold a new scope or refine intent on an existing one. `/wiki` is the central hub — invoke it for the full constellation map. `/retro` grooms the session whenever drift is suspected; `/handoff` closes it, gated on a retro newer than the primer; `/log` writes the commit command file the operator runs.
 
 Companion skills for vault file editing: `obsidian-markdown` (wikilinks/callouts/frontmatter in `.md` files), `obsidian-bases` (`.base` views), `obsidian-cli` (live-Obsidian-only operations), `json-canvas` (`.canvas` files).
 
@@ -75,3 +75,18 @@ from model memory; state the checked result in the brief. A stale
 surface routes to the story's Decisions before any implementation
 (witnessed: MCP Roots adopted in-tree the week revision 2026-07-28
 deprecated it).
+
+## Working agreement
+
+The wiki skills share one line between the operator and the agent.
+
+- **The operator's:** running the commit command file (the signature),
+  credentials and other seats, calls on scope and platform, dismissing a
+  finding, loosening a gate, saying a session or a release is done.
+- **The agent's, without asking:** reads, tests and dry runs; edits
+  inside the task; ticks, Decisions lines and findings in the wiki; a
+  retro when a gate needs one; the commit command file at a story or
+  release boundary (`/log`).
+- A question that is the operator's is asked once, with a
+  recommendation, while the work that does not depend on the answer
+  goes on.

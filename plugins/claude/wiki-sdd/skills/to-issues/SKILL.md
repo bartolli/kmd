@@ -2,7 +2,7 @@
 name: to-issues
 description: 'Break a wiki user story into vertical-slice tracer-bullet checkboxes (or refine existing slices), and in `github`/`gitlab` mode mirror `ready-for-agent` slices to the remote issue tracker with wikilinks back to the story file. Operates on `kind: story` files in the wiki. Quizzes the user on slice granularity, AFK vs HITL, and blocked-by dependencies. Use when the user says "break this story into slices", "refine the slicing", "/to-issues", "post these to GitHub", "publish issues from this story", or wants to validate vertical-slice rules on an existing story.'
 metadata:
-  version: "0.21.6"
+  version: "0.22.0"
 ---
 
 # To Issues — Break Stories into Vertical Slices (and Optionally Mirror to GitHub/GitLab)
@@ -25,7 +25,7 @@ A slice is a thin path that cuts through ALL integration layers end-to-end, NOT 
 - A completed slice is independently demoable or verifiable.
 - Prefer many thin slices over few thick ones.
 
-Slices may be **AFK** (autonomous-runnable) or **HITL** (needs human interaction — architectural decision, design review, manual testing). Prefer AFK over HITL where possible.
+Slices may be **AFK** (autonomous-runnable) or **HITL** (needs human interaction — architectural decision, design review, manual testing). Prefer AFK over HITL where possible. A HITL slice names the one step that needs the human; everything before it is the agent's to prepare (the script, the expected output, the question with a recommendation).
 
 **Anti-pattern:** "Slice 1: build the schema. Slice 2: build the API. Slice 3: build the UI." That's horizontal — none of those slices is independently demoable. Convert to vertical: "Slice 1: end-to-end happy path. Slice 2: validation rules. Slice 3: error handling."
 
@@ -48,7 +48,7 @@ Walk the story's scenarios and propose slices. Each slice should:
 
 - Cover one or more scenarios end-to-end (NOT one per scenario by default — group related scenarios where they share infrastructure)
 - Pass the vertical-slice test: independently demoable
-- Be marked AFK or HITL with reasoning
+- Be marked AFK or HITL with reasoning; a HITL slice names its human step
 
 ### 4. Quiz the user
 

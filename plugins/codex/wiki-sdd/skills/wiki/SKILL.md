@@ -1,8 +1,8 @@
 ---
 name: wiki
-description: Bootstrap an existing project (not yet on the wiki) to use the `~/llm-wiki` Obsidian-based agent wiki. Scaffolds a new vault when none exists (vault.yaml, served templates, domain dirs). Writes four sections to the project instructions from a bundled template — `## First read`, `## Wiki integration` (declaring `WIKI_SCOPE`, `WIKI_ISSUE_TRACKER`, `WIKI_TRIAGE_LABELS`), `## Sub-agent spawning`, and `## Identifiers in replies` — and guides MCP registration, local/global vault setup, and per-harness file placement when needed. Also serves as the central mental-model hub for the wiki-aware skill constellation and lists companion skills (`obsidian-markdown`, `obsidian-bases`, `obsidian-cli`, `json-canvas`). Use when the user says "set up wiki", "wire this project to the wiki", "connect this project to my wiki", "$wiki", "bootstrap a new vault", "this project isn't on the wiki yet", or when other wiki-aware skills report `WIKI_SCOPE` is missing.
+description: Bootstrap an existing project (not yet on the wiki) to use the `~/llm-wiki` Obsidian-based agent wiki. Scaffolds a new vault when none exists (vault.yaml, served templates, domain dirs). Writes five sections to the project instructions from a bundled template — `## First read`, `## Wiki integration` (declaring `WIKI_SCOPE`, `WIKI_ISSUE_TRACKER`, `WIKI_TRIAGE_LABELS`), `## Sub-agent spawning`, `## Working agreement`, and `## Identifiers in replies` — and guides MCP registration, local/global vault setup, and per-harness file placement when needed. Also serves as the central mental-model hub for the wiki-aware skill constellation and lists companion skills (`obsidian-markdown`, `obsidian-bases`, `obsidian-cli`, `json-canvas`). Use when the user says "set up wiki", "wire this project to the wiki", "connect this project to my wiki", "$wiki", "bootstrap a new vault", "this project isn't on the wiki yet", or when other wiki-aware skills report `WIKI_SCOPE` is missing.
 metadata:
-  version: "0.21.6"
+  version: "0.22.0"
 ---
 
 # Wiki — Project Bootstrap
@@ -15,7 +15,7 @@ This is a **prompt-driven bootstrap**, not a deterministic script. Explore, pres
 
 In the consumer project:
 
-1. **Project instructions** (`AGENTS.md` or the harness's equivalent — § Harness placement) populated from `templates/project-agents.md.template` with four sections: `## First read`, `## Wiki integration` (carrying `WIKI_SCOPE`, `WIKI_ISSUE_TRACKER`, `WIKI_TRIAGE_LABELS`), `## Sub-agent spawning`, and `## Identifiers in replies` (wiki identifiers are addresses: the reply says the thing in plain words first).
+1. **Project instructions** (`AGENTS.md` or the harness's equivalent — § Harness placement) populated from `templates/project-agents.md.template` with five sections: `## First read`, `## Wiki integration` (carrying `WIKI_SCOPE`, `WIKI_ISSUE_TRACKER`, `WIKI_TRIAGE_LABELS`), `## Sub-agent spawning`, `## Working agreement` (what is the operator's, and what the agent does without asking), and `## Identifiers in replies` (wiki identifiers are addresses: the reply says the thing in plain words first).
 2. **MCP registration guidance** — only when the `wiki` MCP server is not already available (plugin-bundled or user-registered). Shows the canonical `npx @bartolli/kmd mcp --default-root <vault-path>` JSON and lets the user place it.
 
 Both are idempotent — if a section/entry already exists, update in place rather than duplicate.
@@ -66,10 +66,11 @@ Hooks resolving correctly while `prime` serves the wrong vault is the signature 
 | `$to-issues` | story files; codebase | refined `## Slices` in story body; remote issues in GH/GitLab mode |
 | `$tdd` | story scenarios as test spec; referenced specs | code + tests; ticks the slice, archives the story at the last tick |
 | `$retro` | the session's own claims, gates, and drift from the slice in progress | findings closed in the session — fixes with the check that ran, story Decisions lines, steps prepared up to the operator's approval; an intent only for what is blocked, with the blocker named; sightings bumps; a dated note under the scope's `notes/` — invocable any time, never a story, never the primer |
-| `$handoff` | fully-resolved stories; every plan's Story Index; the retro's residue | archive flips for the sweep's strays on approval, reconciled Story Index, the primer under budget in the canonical-dense register — gated on a retro note newer than the scope's last edit |
+| `$handoff` | fully-resolved stories; every plan's Story Index; the retro's residue | the primer under budget in the canonical-dense register, archive flips for the sweep's strays (one with open verification debt waits on the operator), reconciled Story Index, the commit command file — run end to end once the operator calls the close, gated on a retro note newer than the scope's last edit |
+| `$log` | the working tree; recent commits; the project's commit rules | a commit command file under `.logs/commits/` that stages and signs each commit, for the operator to run — the agent never stages or commits; `--tag` adds the CHANGELOG entry, release notes, tag and push, gated on a retro |
 | `$to-triggers` | a stated rule, or a protocol rule that just failed to fire | tested trigger entries under `vault.yaml` `triggers_extra` — on demand, outside the loop |
 
-Typical session arc for new work: `$intent` → `$to-stories` → `$triage` → `$to-issues` → `$tdd` (per slice) → repeat triage when stories complete or intents reach two sightings → `$retro` whenever drift is suspected and always before the close → `$handoff` closes the session. `$to-triggers` joins whenever a rule proves it needs to become a gate.
+Typical session arc for new work: `$intent` → `$to-stories` → `$triage` → `$to-issues` → `$tdd` (per slice) → repeat triage when stories complete or intents reach two sightings → `$retro` whenever drift is suspected and always before the close → `$handoff` closes the session. `$log` writes the commit command file at a story or release boundary. `$to-triggers` joins whenever a rule proves it needs to become a gate.
 
 ### Companion skills (vault file editing)
 
@@ -236,7 +237,7 @@ CLI route only — the two-tool MCP freeze leaves no resource for this. The sess
 | `{{issue_tracker}}` | `github` / `gitlab` / `local` from step 3 |
 | `{{triage_labels}}` | The JSON map from step 4 |
 
-**If a `## First read`, `## Wiki integration`, `## Sub-agent spawning`, or `## Identifiers in replies` section already exists in the target file, update those sections in place** rather than appending duplicates. Don't overwrite user edits to surrounding sections.
+**If a `## First read`, `## Wiki integration`, `## Sub-agent spawning`, `## Working agreement`, or `## Identifiers in replies` section already exists in the target file, update those sections in place** rather than appending duplicates. Don't overwrite user edits to surrounding sections.
 
 **Per-scope adaptations to the template:**
 
@@ -260,7 +261,7 @@ Suggest the next step:
 - **Never overwrite a non-empty project-instructions file** without showing the diff first.
 - **Check for an existing wiki MCP server** (plugin-bundled or user-registered) before offering to register one. If the `wiki-sdd` plugin is installed, its bundled registration already covers it.
 - **Use `npx @bartolli/kmd mcp --default-root <vault-path>`** for standalone registration — don't construct `pnpm`/`tsx` dev paths, and don't pin the bare positional unless the user asks for a locked registration. Let the user choose where to place the registration (§ Harness placement).
-- **Always check for existing `## First read`, `## Wiki integration`, `## Sub-agent spawning`, `## Identifiers in replies` sections** before writing — update in place if found.
+- **Always check for existing `## First read`, `## Wiki integration`, `## Sub-agent spawning`, `## Working agreement`, `## Identifiers in replies` sections** before writing — update in place if found.
 - **Use the bundled `templates/project-agents.md.template`** rather than emitting the structure inline. Edits to the template propagate to all future bootstraps.
 - **Scaffold new vaults with `kmd init`** (`<vault-dir> [--set-default]` global, `--local` project) — the engine embeds the template set; filenames are the server's URI→file contract and the content is served to future agents as-is; never author templates inline, rename files, or assemble the structure by hand.
 - **Don't run `$intent` automatically** — suggest it as the next step, but let the user invoke it.
