@@ -2,7 +2,7 @@
 name: log
 description: This skill should be used to write the commit command file for uncommitted work. It reads the working tree, writes each commit message in the contract register, and saves a shell script under `.logs/commits/` that stages and signs the commits in dependency order. The agent never stages or commits; the operator runs the file, because the signature is theirs. With `--tag` it adds the CHANGELOG entry, the release notes, the signed tag and the push, gated on a retro. Write it at a story or release boundary without being asked, or when the user says "$log", "commit this", "checkpoint", "write the commit", "prepare the commit", "ready to commit", "$log --tag", "tag the release", or "cut the release".
 metadata:
-  version: "0.22.0"
+  version: "0.22.1"
 ---
 
 # Log — the commit command file
@@ -48,6 +48,11 @@ clean tree, say there is nothing to commit and write no file.
 
 Read the changed files as far as the contract changes need. Group the
 changes into commits by capability, in dependency order.
+
+Stage only what belongs to the boundary: the paths this session
+changed. A tree that also carries other work, from another session or
+another scope, keeps it: those paths stay unstaged, and the operator is
+told in one line that they are there.
 
 ## The command file
 

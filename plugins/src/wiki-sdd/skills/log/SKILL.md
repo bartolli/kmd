@@ -47,6 +47,11 @@ clean tree, say there is nothing to commit and write no file.
 Read the changed files as far as the contract changes need. Group the
 changes into commits by capability, in dependency order.
 
+Stage only what belongs to the boundary: the paths this session
+changed. A tree that also carries other work, from another session or
+another scope, keeps it: those paths stay unstaged, and the operator is
+told in one line that they are there.
+
 ## The command file
 
 Save it as `.logs/commits/<YYYY-MM-DD-HH-MM>.md`, stamped from the local

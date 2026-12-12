@@ -2,7 +2,7 @@
 name: to-triggers
 description: Turn a plain-language rule into a well-formed vault trigger entry. Interviews intent (remind vs warn vs block), then authors the matching mechanics itself — stemmed keyword choice, anchored regexes, glob semantics, predicate selection — proves fire and near-miss behavior with a dry run, and writes a new trigger to vault.yaml on the operator's approval, with kmd validate green after; a repair to an existing trigger's match is written once the dry run proves it. The human owns the intent; the skill owns the regex. Use when the user says "add a hook", "add a trigger", "add a rule for", "create a gate", "block X until Y", "remind me about X when", "never let X happen before Y", "/to-triggers", or right after a protocol rule failed to fire — the moment a prose rule proves it needs to become a gate.
 metadata:
-  version: "0.22.0"
+  version: "0.22.1"
 ---
 
 # To-Triggers — Author Vault Gate Triggers from Intent

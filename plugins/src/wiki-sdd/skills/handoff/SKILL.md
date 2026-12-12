@@ -91,9 +91,10 @@ not, `kmd validate`, fix findings, `kmd sync`.
 
 ### Step 6 — The commit command file
 
-Where the repository or the vault has uncommitted work, write the
-commit command file (`/log`) and give its path. Running it is the
-operator's: the signature is theirs.
+For what this session changed in the repository and the vault, write
+the commit command file (`/log`) and give its path. Other uncommitted
+work in either tree stays as it is. Running the file is the operator's:
+the signature is theirs.
 
 ### Step 7 — The next line
 

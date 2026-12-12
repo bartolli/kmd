@@ -2,7 +2,7 @@
 name: handoff
 description: This skill should be used to close a session so the next one starts cold from corrected truth. The operator calls the close; the agent runs it end to end, gated on a retro note newer than the scope's last edit (it runs the retro first when the gate needs one). Rewrites the primer within its budget first — Focus, Next, Open, Read order, about 300 words, nothing another surface derives — then runs the status sweep (fully-resolved stories archived; one with open verification debt waits on the operator), reconciles every plan's Story Index, confirms the index synced, writes the commit command file for what is uncommitted, and prints the one line the next session starts with. Use when the user says "$handoff", "hand off", "close the session", "wrap up the session", "prep the primer", "get the primer ready", "cold session prep", or "what does the next session start with".
 metadata:
-  version: "0.22.0"
+  version: "0.22.1"
 ---
 
 # Handoff — Close the Session from Corrected Truth
@@ -93,9 +93,10 @@ not, `kmd validate`, fix findings, `kmd sync`.
 
 ### Step 6 — The commit command file
 
-Where the repository or the vault has uncommitted work, write the
-commit command file (`$log`) and give its path. Running it is the
-operator's: the signature is theirs.
+For what this session changed in the repository and the vault, write
+the commit command file (`$log`) and give its path. Other uncommitted
+work in either tree stays as it is. Running the file is the operator's:
+the signature is theirs.
 
 ### Step 7 — The next line
 
