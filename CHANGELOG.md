@@ -1,3 +1,10 @@
+## [v0.17.5] - 2026-12-12
+
+### Changed
+
+- `wiki://authoring` § Resync protocol names what needs approval in `vault.yaml`: controlled-vocabulary edits (scopes, kinds, statuses, methodologies, canonical tags) need explicit user approval, and its trigger and prose sections are not vocabulary; before, the sentence named the whole file. A vault that sets `sync_protocol` serves its own text, as before. A `wiki-mcp` process started before the upgrade serves the earlier sentence until it restarts
+- plugin train wiki-sdd 0.22.1 rides beside this release: a `log` skill carries the commit command file and its format, and the retro, handoff, tdd, triage and to-triggers skill texts name which steps are the agent's and which are the operator's. No session on any harness has loaded this train. The floors stay `[0, 17, 4]`: the plugin depends on nothing new in the engine
+
 ## [v0.17.4] - 2026-11-23
 
 ### Fixed
